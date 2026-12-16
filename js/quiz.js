@@ -508,7 +508,12 @@
 
     const body = createElement("div", "flex flex-1 flex-col p-5 sm:p-6");
 
-    const rankLabel = rank === 0 ? "Найкращий збіг" : `${rank + 1}-ге місце`;
+    const rankLabel =
+      rank === 0
+        ? "Найкращий збіг"
+        : rank === 2
+          ? "3-тє місце"
+          : `${rank + 1}-ге місце`;
     body.append(
       createElement(
         "p",
