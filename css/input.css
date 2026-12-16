@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page-dark-bg: #161218;
+  --page-dark-card: #211b24;
+}
+
+body.legacy-dark-palette {
+  --page-dark-bg: #1a161b;
+  --page-dark-card: #241e26;
+}

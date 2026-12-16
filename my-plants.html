@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Моє підвіконня — PlantCare</title>
+    <meta
+      name="description"
+      content="Додайте власні кімнатні рослини до каталогу та відстежуйте витрату води на тиждень."
+    />
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="stylesheet" href="css/output.css" />
+  </head>
+  <body
+    class="legacy-dark-palette flex min-h-screen flex-col bg-petal text-ink dark:bg-darkbg dark:text-[#E8DEDE] font-sans antialiased transition-colors duration-200"
+  >
+    <!-- Навігація -->
+    <header
+      class="sticky top-0 z-40 bg-sage/95 dark:bg-[#22312B]/95 backdrop-blur-md border-b border-plum/15 dark:border-sage/15"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 text-plum dark:text-[#E8DEDE] font-serif font-bold text-2xl tracking-tight"
+        >
+          <span
+            class="w-8 h-8 rounded-xl bg-plum text-white flex items-center justify-center shadow-sm"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-5 h-5 h-7 w-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 21V10" />
+              <path d="M12 14C8 14 5 11.5 5 7c4.5 0 7 2.5 7 7Z" />
+              <path d="M12 10c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7Z" />
+            </svg>
+          </span>
+          <span>PlantCare</span>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-ink dark:text-[#E8DEDE]"
+          aria-label="Головне меню"
+        >
+          <a
+            href="index.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Головна</a
+          >
+          <a
+            href="catalog.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Каталог</a
+          >
+          <a
+            href="quiz.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Підбір рослини</a
+          >
+          <a
+            href="calculator.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Калькулятор поливу</a
+          >
+          <a
+            href="my-plants.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Моє підвіконня</a
+          >
+          <a
+            href="about.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Про проєкт</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Перемкнути тему оформлення"
+            class="w-10 h-10 rounded-xl bg-petal dark:bg-darkcard border border-plum/20 dark:border-sage/20 flex items-center justify-center text-plum dark:text-[#E8DEDE] hover:opacity-90 transition"
+          >
+            <svg
+              id="icon-moon"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+              />
+            </svg>
+            <svg
+              id="icon-sun"
+              class="w-5 h-5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                stroke-linecap="round"
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+              />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Відкрити меню"
+            class="md:hidden w-10 h-10 rounded-xl bg-petal dark:bg-darkcard border border-plum/20 flex items-center justify-center text-plum dark:text-[#E8DEDE]"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-plum/15 dark:border-sage/15 bg-sage dark:bg-[#22312B] px-4 py-3 space-y-2 text-sm font-medium text-ink dark:text-[#E8DEDE]"
+      >
+        <a href="index.html" data-nav-link class="block py-1.5">Головна</a>
+        <a href="catalog.html" data-nav-link class="block py-1.5">Каталог</a>
+        <a href="quiz.html" data-nav-link class="block py-1.5"
+          >Підбір рослини</a
+        >
+        <a href="calculator.html" data-nav-link class="block py-1.5"
+          >Калькулятор поливу</a
+        >
+        <a href="my-plants.html" data-nav-link class="block py-1.5"
+          >Моє підвіконня</a
+        >
+        <a href="about.html" data-nav-link class="block py-1.5">Про проєкт</a>
+      </div>
+    </header>
+
+    <main
+      class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8"
+    >
+      <!-- Верхній блок: заголовок + 3 картки статистики -->
+      <section
+        class="rounded-3xl bg-sage dark:bg-[#22312B] border border-plum/15 dark:border-sage/20 p-6 sm:p-8"
+      >
+        <div class="max-w-2xl">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-plum dark:text-sage"
+            >Особиста колекція</span
+          >
+          <h1
+            class="mt-1 font-serif text-3xl sm:text-4xl font-bold text-plum dark:text-[#E8DEDE] leading-tight"
+          >
+            Моє <span class="italic">підвіконня</span>
+          </h1>
+          <p
+            class="mt-2 text-sm sm:text-base text-ink/85 dark:text-[#E8DEDE]/90"
+          >
+            Додавайте власні домашні рослини: вони зберігаються у вашому
+            браузері та одразу з’являються в загальному каталозі, квізі й
+            калькуляторі поливу.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div
+            class="rounded-2xl bg-petal dark:bg-[#1A161B] p-4 border border-plum/15 dark:border-sage/20"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wide text-ink/75 dark:text-[#E8DEDE]/75"
+            >
+              Рослин і графіків
+            </p>
+            <p
+              id="stat-total"
+              class="mt-1 font-serif text-3xl font-bold text-plum dark:text-plum-light"
+            >
+              0
+            </p>
+          </div>
+          <div class="rounded-2xl bg-plum dark:bg-[#462450] p-4 text-white">
+            <p
+              class="text-xs font-semibold uppercase tracking-wide text-[#E8DEDE]/85"
+            >
+              Орієнтовна витрата води / тиждень
+            </p>
+            <p
+              id="stat-water"
+              class="mt-1 font-serif text-3xl font-bold text-white"
+            >
+              0 мл
+            </p>
+          </div>
+          <div
+            class="rounded-2xl bg-petal dark:bg-[#1A161B] p-4 border border-plum/15 dark:border-sage/20"
+          >
+            <p
+              class="text-xs font-semibold uppercase tracking-wide text-ink/75 dark:text-[#E8DEDE]/75"
+            >
+              Потребують обприскування
+            </p>
+            <p
+              id="stat-misting"
+              class="mt-1 font-serif text-3xl font-bold text-plum dark:text-plum-light"
+            >
+              0
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Двоколонкова секція: форма додавання (Plum) + список рослин (Petal/White) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Ліва колонка: Сливова форма додавання -->
+        <div
+          class="lg:col-span-5 rounded-3xl bg-plum dark:bg-[#462450] text-white p-6 sm:p-7 shadow-sm"
+        >
+          <h2 class="font-serif text-2xl font-bold text-white">
+            Додати свою рослину
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-[#E8DEDE]/90">
+            Заповніть картку — рослина отримає бейдж «Моя рослина» в каталозі.
+          </p>
+
+          <form id="add-plant-form" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label
+                for="plant-name"
+                class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+              >
+                Назва рослини *
+              </label>
+              <input
+                id="plant-name"
+                type="text"
+                required
+                placeholder="Наприклад, Алое вера"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              />
+              <p
+                id="plant-name-error"
+                class="hidden mt-1 text-xs text-amber-200 font-medium"
+              ></p>
+            </div>
+
+            <div>
+              <label
+                for="plant-latin"
+                class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+              >
+                Латинська назва (необов’язково)
+              </label>
+              <input
+                id="plant-latin"
+                type="text"
+                placeholder="Наприклад, Aloe barbadensis"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              />
+              <p
+                id="plant-latin-error"
+                class="hidden mt-1 text-xs text-amber-200 font-medium"
+              ></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label
+                  for="plant-light"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Освітлення
+                </label>
+                <select
+                  id="plant-light"
+                  class="w-full px-3 py-2.5 rounded-xl bg-petal text-ink text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:[color-scheme:dark] dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                >
+                  <option value="sun">Яскраве сонце</option>
+                  <option value="partial" selected>Півтінь / розсіяне</option>
+                  <option value="shade">Тінь / глибина кімнати</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="plant-difficulty"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Складність догляду
+                </label>
+                <select
+                  id="plant-difficulty"
+                  class="w-full px-3 py-2.5 rounded-xl bg-petal text-ink text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:[color-scheme:dark] dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                >
+                  <option value="easy" selected>Для новачків</option>
+                  <option value="medium">Середній рівень</option>
+                  <option value="hard">Потребує уваги</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label
+                  for="plant-days"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Інтервал поливу (днів) *
+                </label>
+                <input
+                  id="plant-days"
+                  type="number"
+                  min="1"
+                  max="45"
+                  value="7"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <p
+                  id="plant-days-error"
+                  class="hidden mt-1 text-xs text-amber-200 font-medium"
+                ></p>
+              </div>
+
+              <div>
+                <label
+                  for="plant-water"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Базова вода (мл) *
+                </label>
+                <input
+                  id="plant-water"
+                  type="number"
+                  min="30"
+                  max="3000"
+                  step="10"
+                  value="250"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <p
+                  id="plant-water-error"
+                  class="hidden mt-1 text-xs text-amber-200 font-medium"
+                ></p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-1">
+              <label
+                class="inline-flex items-center gap-2.5 text-sm text-[#E8DEDE] cursor-pointer"
+              >
+                <input
+                  id="plant-pet"
+                  type="checkbox"
+                  class="w-4 h-4 rounded accent-sage dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <span>Безпечна для котів і собак (Pet-friendly)</span>
+              </label>
+              <label
+                class="inline-flex items-center gap-2.5 text-sm text-[#E8DEDE] cursor-pointer"
+              >
+                <input
+                  id="plant-misting"
+                  type="checkbox"
+                  class="w-4 h-4 rounded accent-sage dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <span>Любить регулярне обприскування листя</span>
+              </label>
+            </div>
+
+            <div>
+              <label
+                for="plant-tip"
+                class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+              >
+                Нотатка з догляду
+              </label>
+              <textarea
+                id="plant-tip"
+                rows="2"
+                placeholder="Наприклад: стоїть на східному вікні, підживлювати раз на місяць"
+                class="w-full px-3.5 py-2 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              ></textarea>
+            </div>
+
+            <button
+              id="submit-plant-btn"
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-sage hover:opacity-90 text-ink font-semibold text-sm transition shadow-sm dark:bg-[#2D4239] dark:text-[#E8DEDE] dark:hover:bg-[#375146]"
+            >
+              Додати на підвіконня
+            </button>
+          </form>
+        </div>
+
+        <!-- Права колонка: Список доданих рослин -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2
+              class="font-serif text-2xl font-bold text-plum dark:text-[#E8DEDE]"
+            >
+              Ваші додані рослини
+            </h2>
+            <a
+              href="catalog.html"
+              class="text-xs sm:text-sm font-semibold text-plum dark:text-plum-light underline underline-offset-4"
+            >
+              Перевірити в каталозі &rarr;
+            </a>
+          </div>
+
+          <div
+            id="empty-custom-state"
+            class="rounded-3xl bg-white/80 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-8 text-center"
+          >
+            <p
+              class="font-serif text-xl font-bold text-plum dark:text-[#E8DEDE]"
+            >
+              На вашому підвіконні поки порожньо
+            </p>
+            <p
+              class="mt-2 text-sm text-ink/80 dark:text-[#E8DEDE]/80 max-w-md mx-auto"
+            >
+              Додайте свою першу рослину через форму зліва — ми порахуємо
+              тижневу норму води та збережемо її у ваш каталог.
+            </p>
+          </div>
+
+          <div
+            id="custom-plants-list"
+            class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="rounded-3xl bg-[#E8DEDE] dark:bg-[#211B24] border border-[#5C3268]/15 dark:border-[#BCD1C7]/20 p-6 sm:p-8"
+        aria-labelledby="saved-schedules-title"
+      >
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#5C3268] dark:text-[#BCD1C7]">План догляду</span>
+            <h2
+              id="saved-schedules-title"
+              class="mt-1 font-serif text-2xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+            >
+              Збережені графіки поливу
+            </h2>
+          </div>
+          <a
+            href="calculator.html"
+            class="inline-flex w-fit items-center justify-center rounded-xl bg-[#5C3268] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 dark:bg-[#C89AD4] dark:text-[#161218]"
+          >
+            Додати графік
+          </a>
+        </div>
+        <div
+          id="empty-schedules-state"
+          class="mt-5 rounded-2xl border border-[#5C3268]/15 bg-white/70 p-6 text-center dark:border-[#BCD1C7]/20 dark:bg-[#1A161B]/70"
+        >
+          <p class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE]">
+            Графіків поливу поки немає
+          </p>
+          <p class="mx-auto mt-2 max-w-md text-sm text-[#1F2421]/80 dark:text-[#E8DEDE]/80">
+            Скористайтеся калькулятором, щоб створити персональний графік для своєї рослини.
+          </p>
+          <a
+            href="calculator.html"
+            class="mt-4 inline-flex rounded-xl bg-[#BCD1C7] px-4 py-2.5 text-sm font-semibold text-[#1F2421] transition hover:opacity-90 dark:bg-[#2D4239] dark:text-[#E8DEDE] dark:hover:bg-[#375146]"
+          >
+            Розрахувати перший графік
+          </a>
+        </div>
+        <div id="saved-schedules-list" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+      </section>
+    </main>
+
+    <!-- Футер притиснутий до низу екрана -->
+    <footer
+      class="mt-auto w-full border-t border-plum/15 dark:border-sage/15 bg-sage dark:bg-[#22312B] py-6"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink dark:text-[#E8DEDE]"
+      >
+        <span class="font-serif font-bold text-lg text-plum dark:text-[#E8DEDE]"
+          >PlantCare</span
+        >
+        <p>&copy; 2026 PlantCare. Турбота про рослини щодня.</p>
+        <div class="flex gap-5 font-medium">
+          <a
+            href="catalog.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Каталог</a
+          >
+          <a href="quiz.html" class="hover:text-plum dark:hover:text-plum-light"
+            >Підбір</a
+          >
+          <a
+            href="about.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Про проєкт</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/plants-store.js" defer></script>
+    <script src="js/ui-init.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/my-plants.js" defer></script>
+  </body>
+</html>

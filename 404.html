@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Сторінку не знайдено | PlantCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="stylesheet" href="css/output.css" />
+  </head>
+  <body
+    class="legacy-dark-palette flex min-h-screen flex-col bg-petal text-ink dark:bg-darkbg dark:text-[#E8DEDE] font-sans antialiased transition-colors duration-200"
+  >
+    <header
+      class="sticky top-0 z-40 bg-sage/95 dark:bg-[#22312B]/95 backdrop-blur-md border-b border-plum/15 dark:border-sage/15"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 text-plum dark:text-[#E8DEDE] font-serif font-bold text-2xl tracking-tight"
+        >
+          <span
+            class="w-8 h-8 rounded-xl bg-plum text-white flex items-center justify-center shadow-sm"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-5 h-5 h-7 w-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 21V10" />
+              <path d="M12 14C8 14 5 11.5 5 7c4.5 0 7 2.5 7 7Z" />
+              <path d="M12 10c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7Z" />
+            </svg>
+          </span>
+          <span>PlantCare</span>
+        </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Перемкнути тему оформлення"
+          class="w-10 h-10 rounded-xl bg-petal dark:bg-darkcard border border-plum/20 dark:border-sage/20 flex items-center justify-center text-plum dark:text-[#E8DEDE] hover:opacity-90 transition"
+        >
+          <svg
+            id="icon-moon"
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+            />
+          </svg>
+          <svg
+            id="icon-sun"
+            class="w-5 h-5 hidden"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              stroke-linecap="round"
+              d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main
+      class="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center text-center"
+    >
+      <div
+        class="w-full rounded-3xl bg-sage dark:bg-[#22312B] border border-plum/15 dark:border-sage/20 p-8 sm:p-12 shadow-sm"
+      >
+        <p
+          class="font-serif text-7xl sm:text-8xl font-bold text-plum dark:text-plum-light"
+        >
+          404
+        </p>
+        <h1
+          class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-ink dark:text-[#E8DEDE]"
+        >
+          Схоже, ця рослина ще не проросла
+        </h1>
+        <p
+          class="mt-3 text-sm sm:text-base text-ink/80 dark:text-[#E8DEDE]/85 max-w-md mx-auto"
+        >
+          Сторінку за цією адресою не знайдено або її було переміщено.
+          Поверніться на головну або оберіть рослину в каталозі.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href="index.html"
+            class="px-6 py-3 rounded-xl bg-plum hover:bg-plum-hover text-white font-semibold text-sm transition"
+          >
+            На головну
+          </a>
+          <a
+            href="catalog.html"
+            class="px-6 py-3 rounded-xl bg-petal dark:bg-darkcard text-plum dark:text-[#E8DEDE] border border-plum/20 font-semibold text-sm hover:opacity-90 transition"
+          >
+            Відкрити каталог
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="mt-auto w-full border-t border-plum/15 dark:border-sage/15 bg-sage dark:bg-[#22312B] py-6"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink dark:text-[#E8DEDE]"
+      >
+        <span class="font-serif font-bold text-lg text-plum dark:text-[#E8DEDE]"
+          >PlantCare</span
+        >
+        <p>&copy; 2026 PlantCare. Турбота про рослини щодня.</p>
+        <div class="flex gap-5 font-medium">
+          <a
+            href="catalog.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Каталог</a
+          >
+          <a href="quiz.html" class="hover:text-plum dark:hover:text-plum-light"
+            >Підбір</a
+          >
+          <a
+            href="about.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Про проєкт</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/ui-init.js" defer></script>
+  </body>
+</html>

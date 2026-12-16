@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про проєкт та сезонні поради — PlantCare</title>
+    <meta
+      name="description"
+      content="Дізнайтеся більше про вебсервіс PlantCare, сезонні правила догляду за рослинами та напишіть нам."
+    />
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="stylesheet" href="css/output.css" />
+  </head>
+  <body
+    class="legacy-dark-palette flex min-h-screen flex-col bg-petal text-ink dark:bg-darkbg dark:text-[#E8DEDE] font-sans antialiased transition-colors duration-200"
+  >
+    <!-- Навігація -->
+    <header
+      class="sticky top-0 z-40 bg-sage/95 dark:bg-[#22312B]/95 backdrop-blur-md border-b border-plum/15 dark:border-sage/15"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 text-plum dark:text-[#E8DEDE] font-serif font-bold text-2xl tracking-tight"
+        >
+          <span
+            class="w-8 h-8 rounded-xl bg-plum text-white flex items-center justify-center shadow-sm"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-5 h-5 h-7 w-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 21V10" />
+              <path d="M12 14C8 14 5 11.5 5 7c4.5 0 7 2.5 7 7Z" />
+              <path d="M12 10c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7Z" />
+            </svg>
+          </span>
+          <span>PlantCare</span>
+        </a>
+
+        <nav
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-ink dark:text-[#E8DEDE]"
+          aria-label="Головне меню"
+        >
+          <a
+            href="index.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Головна</a
+          >
+          <a
+            href="catalog.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Каталог</a
+          >
+          <a
+            href="quiz.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Підбір рослини</a
+          >
+          <a
+            href="calculator.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Калькулятор поливу</a
+          >
+          <a
+            href="my-plants.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Моє підвіконня</a
+          >
+          <a
+            href="about.html"
+            data-nav-link
+            class="hover:text-plum dark:hover:text-plum-light transition"
+            >Про проєкт</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Перемкнути тему оформлення"
+            class="w-10 h-10 rounded-xl bg-petal dark:bg-darkcard border border-plum/20 dark:border-sage/20 flex items-center justify-center text-plum dark:text-[#E8DEDE] hover:opacity-90 transition"
+          >
+            <svg
+              id="icon-moon"
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+              />
+            </svg>
+            <svg
+              id="icon-sun"
+              class="w-5 h-5 hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                stroke-linecap="round"
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+              />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Відкрити меню"
+            class="md:hidden w-10 h-10 rounded-xl bg-petal dark:bg-darkcard border border-plum/20 flex items-center justify-center text-plum dark:text-[#E8DEDE]"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-plum/15 dark:border-sage/15 bg-sage dark:bg-[#22312B] px-4 py-3 space-y-2 text-sm font-medium text-ink dark:text-[#E8DEDE]"
+      >
+        <a href="index.html" data-nav-link class="block py-1.5">Головна</a>
+        <a href="catalog.html" data-nav-link class="block py-1.5">Каталог</a>
+        <a href="quiz.html" data-nav-link class="block py-1.5"
+          >Підбір рослини</a
+        >
+        <a href="calculator.html" data-nav-link class="block py-1.5"
+          >Калькулятор поливу</a
+        >
+        <a href="my-plants.html" data-nav-link class="block py-1.5"
+          >Моє підвіконня</a
+        >
+        <a href="about.html" data-nav-link class="block py-1.5">Про проєкт</a>
+      </div>
+    </header>
+
+    <main
+      class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8"
+    >
+      <!-- Про сервіс -->
+      <section
+        class="rounded-3xl bg-sage dark:bg-[#22312B] border border-plum/15 dark:border-sage/20 p-6 sm:p-8"
+      >
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-plum dark:text-sage"
+          >Місія проєкту</span
+        >
+        <h1
+          class="mt-1 font-serif text-3xl sm:text-4xl font-bold text-plum dark:text-[#E8DEDE] leading-tight"
+        >
+          Розумний догляд за <span class="italic">кімнатними рослинами</span>
+        </h1>
+        <p
+          class="mt-3 text-sm sm:text-base text-ink/85 dark:text-[#E8DEDE]/90 max-w-3xl leading-relaxed"
+        >
+          PlantCare створений для того, щоб кожен міг легко підібрати рослину
+          під освітлення та ритм життя своєї оселі, а також точно розрахувати
+          об’єм води й інтервал поливу без перезволоження коріння. Усі ваші
+          рослини та нагадування зберігаються локально у браузері.
+        </p>
+      </section>
+
+      <!-- 4 сезони догляду -->
+      <section class="space-y-4">
+        <h2 class="font-serif text-2xl font-bold text-plum dark:text-[#E8DEDE]">
+          Сезонний календар догляду
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article
+            class="rounded-2xl bg-white/85 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-5"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-sage/60 dark:bg-sage/20 text-xs font-bold text-plum dark:text-sage"
+              >Весна</span
+            >
+            <h3 class="mt-3 font-serif text-xl font-bold">
+              Пробудження та ріст
+            </h3>
+            <p
+              class="mt-1.5 text-sm text-ink/80 dark:text-[#E8DEDE]/80 leading-relaxed"
+            >
+              Поступово збільшуйте частоту поливу та починайте підживлення раз
+              на 2–3 тижні. Найкращий час для пересадки.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl bg-white/85 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-5"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-sage/60 dark:bg-sage/20 text-xs font-bold text-plum dark:text-sage"
+              >Літо</span
+            >
+            <h3 class="mt-3 font-serif text-xl font-bold">Захист від спеки</h3>
+            <p
+              class="mt-1.5 text-sm text-ink/80 dark:text-[#E8DEDE]/80 leading-relaxed"
+            >
+              Волога випаровується швидше — поливайте вранці або ввечері та
+              притіняйте тропічні види від полуденного сонця.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl bg-white/85 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-5"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-sage/60 dark:bg-sage/20 text-xs font-bold text-plum dark:text-sage"
+              >Осінь</span
+            >
+            <h3 class="mt-3 font-serif text-xl font-bold">
+              Підготовка до спокою
+            </h3>
+            <p
+              class="mt-1.5 text-sm text-ink/80 dark:text-[#E8DEDE]/80 leading-relaxed"
+            >
+              Скорочуйте кількість добрив і перевіряйте ґрунт глибше перед
+              поливом, оскільки світловий день зменшується.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl bg-white/85 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-5"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-sage/60 dark:bg-sage/20 text-xs font-bold text-plum dark:text-sage"
+              >Зима</span
+            >
+            <h3 class="mt-3 font-serif text-xl font-bold">
+              Мінімум води, більше вологості
+            </h3>
+            <p
+              class="mt-1.5 text-sm text-ink/80 dark:text-[#E8DEDE]/80 leading-relaxed"
+            >
+              Поливайте рідше холодною водою не можна — лише кімнатною.
+              Обприскуйте листя подалі від гарячих батарей.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Форма зворотного зв'язку з динамічною валідацією -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <h2
+            class="font-serif text-2xl sm:text-3xl font-bold text-plum dark:text-[#E8DEDE]"
+          >
+            Є питання щодо догляду?
+          </h2>
+          <p class="text-sm text-ink/85 dark:text-[#E8DEDE]/85 leading-relaxed">
+            Запропонуйте нову рослину для нашого каталогу або поставте запитання
+            щодо графіка поливу. Форма перевіряє правильність вводу в реальному
+            часі.
+          </p>
+          <div
+            class="rounded-2xl bg-white/80 dark:bg-darkcard border border-plum/15 dark:border-sage/20 p-4 text-sm space-y-1.5"
+          >
+            <p>
+              <span class="font-semibold text-plum dark:text-plum-light"
+                >Локація:</span
+              >
+              Львів, Україна
+            </p>
+            <p>
+              <span class="font-semibold text-plum dark:text-plum-light"
+                >Графік відповідей:</span
+              >
+              Пн–Пт, 09:00 – 18:00
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-7 rounded-3xl bg-plum dark:bg-[#462450] text-white p-6 sm:p-7 shadow-sm"
+        >
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="contact-name"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Ваше ім’я *
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  placeholder="Наприклад, Анна"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <p
+                  id="contact-name-error"
+                  class="hidden mt-1 text-xs text-amber-200 font-medium"
+                ></p>
+              </div>
+
+              <div>
+                <label
+                  for="contact-phone"
+                  class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+                >
+                  Телефон *
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  required
+                  placeholder="+380971234567"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+                />
+                <p
+                  id="contact-phone-error"
+                  class="hidden mt-1 text-xs text-amber-200 font-medium"
+                ></p>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="contact-email"
+                class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+              >
+                Електронна пошта *
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                placeholder="name@gmail.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              />
+              <p
+                id="contact-email-error"
+                class="hidden mt-1 text-xs text-amber-200 font-medium"
+              ></p>
+            </div>
+
+            <div>
+              <label
+                for="contact-message"
+                class="block text-xs font-semibold uppercase tracking-wide text-[#E8DEDE] mb-1"
+              >
+                Повідомлення *
+              </label>
+              <textarea
+                id="contact-message"
+                rows="3"
+                required
+                placeholder="Опишіть ваше запитання або назву рослини..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-petal text-ink placeholder:text-ink/50 text-sm focus:outline-none focus:ring-2 focus:ring-sage border dark:bg-[#1A161B] dark:text-[#E8DEDE] dark:border-[#E8DEDE]/20 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              ></textarea>
+              <p
+                id="contact-message-error"
+                class="hidden mt-1 text-xs text-amber-200 font-medium"
+              ></p>
+            </div>
+
+            <button
+              id="contact-submit-btn"
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-sage hover:opacity-90 text-ink font-semibold text-sm transition shadow-sm dark:bg-[#2D4239] dark:text-[#E8DEDE] dark:hover:bg-[#375146]"
+            >
+              Надіслати повідомлення
+            </button>
+
+            <div
+              id="contact-success"
+              class="hidden rounded-xl bg-sage/20 border border-sage/40 px-4 py-3 text-sm text-[#E8DEDE]"
+            >
+              Дякуємо! Ваше повідомлення успішно надіслано.
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Футер -->
+    <footer
+      class="mt-auto w-full border-t border-plum/15 dark:border-sage/15 bg-sage dark:bg-[#22312B] py-6"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink dark:text-[#E8DEDE]"
+      >
+        <span class="font-serif font-bold text-lg text-plum dark:text-[#E8DEDE]"
+          >PlantCare</span
+        >
+        <p>&copy; 2026 PlantCare. Турбота про рослини щодня.</p>
+        <div class="flex gap-5 font-medium">
+          <a
+            href="catalog.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Каталог</a
+          >
+          <a href="quiz.html" class="hover:text-plum dark:hover:text-plum-light"
+            >Підбір</a
+          >
+          <a
+            href="about.html"
+            class="hover:text-plum dark:hover:text-plum-light"
+            >Про проєкт</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/ui-init.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const V = window.PlantCareValidation;
+        const form = document.getElementById("contact-form");
+        const nameInput = document.getElementById("contact-name");
+        const phoneInput = document.getElementById("contact-phone");
+        const emailInput = document.getElementById("contact-email");
+        const msgInput = document.getElementById("contact-message");
+        const successBox = document.getElementById("contact-success");
+
+        const checkName = () =>
+          V.validateLetterText(nameInput, {
+            required: true,
+            label: "Ім’я",
+          });
+        const checkPhone = () => V.validatePhone(phoneInput);
+        const checkEmail = () => V.validateEmail(emailInput);
+        const checkMsg = () => {
+          const val = msgInput.value.trim();
+          if (val.length < 10) {
+            return V.setError(
+              msgInput,
+              "Повідомлення має містити щонайменше 10 символів.",
+            );
+          }
+          return V.setError(msgInput, "");
+        };
+
+        nameInput.addEventListener("input", checkName);
+        phoneInput.addEventListener("input", checkPhone);
+        emailInput.addEventListener("input", checkEmail);
+        msgInput.addEventListener("input", checkMsg);
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = checkName() && checkPhone() && checkEmail() && checkMsg();
+          if (!ok) return;
+
+          form.reset();
+          [nameInput, phoneInput, emailInput, msgInput].forEach((el) =>
+            V.setError(el, ""),
+          );
+          successBox.classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

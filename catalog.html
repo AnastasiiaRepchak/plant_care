@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#E8DEDE" />
+    <meta
+      name="description"
+      content="Каталог кімнатних рослин PlantCare з пошуком і фільтрами догляду."
+    />
+    <title>Каталог рослин — PlantCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link rel="stylesheet" href="css/output.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body
+    class="flex min-h-screen flex-col overflow-x-hidden bg-[#E8DEDE] font-sans text-[#1F2421] antialiased transition-colors duration-300 dark:bg-[#1A161B] dark:text-[#E8DEDE]"
+  >
+    <header
+      class="sticky top-0 z-50 border-b border-[#1F2421]/10 bg-[#BCD1C7]/90 backdrop-blur-md dark:border-white/10 dark:bg-[#22312B]/95"
+    >
+      <div
+        class="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 font-serif text-2xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+          aria-label="PlantCare — на головну"
+        >
+          <span
+            class="w-8 h-8 rounded-xl bg-plum text-white flex items-center justify-center shadow-sm"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-7 w-7"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 21V10" />
+              <path d="M12 14C8 14 5 11.5 5 7c4.5 0 7 2.5 7 7Z" />
+              <path d="M12 10c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7Z" />
+            </svg>
+          </span>
+          <span>PlantCare</span>
+        </a>
+
+        <nav
+          class="hidden items-center gap-5 lg:flex"
+          aria-label="Основна навігація"
+        >
+          <a
+            data-nav-link
+            href="index.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Головна</a
+          >
+          <a
+            data-nav-link
+            href="catalog.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Каталог</a
+          >
+          <a
+            data-nav-link
+            href="quiz.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Підбір рослини</a
+          >
+          <a
+            data-nav-link
+            href="calculator.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Калькулятор</a
+          >
+          <a
+            data-nav-link
+            href="my-plants.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Мої рослини</a
+          >
+          <a
+            data-nav-link
+            href="about.html"
+            class="text-sm text-[#1F2421] transition-colors hover:text-[#5C3268] dark:text-[#E8DEDE] dark:hover:text-white"
+            >Про нас</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="grid h-10 w-10 place-items-center rounded-md border border-[#1F2421]/20 text-[#5C3268] transition-colors hover:bg-[#E8DEDE]/60 focus:outline-none focus:ring-2 focus:ring-[#5C3268]/40 dark:border-[#E8DEDE]/30 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            aria-label="Перемкнути тему"
+          >
+            <svg
+              id="icon-sun"
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+              />
+            </svg>
+            <svg
+              id="icon-moon"
+              class="hidden h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"
+              />
+            </svg>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="grid h-10 w-10 place-items-center rounded-md border border-[#1F2421]/20 text-[#5C3268] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/40 lg:hidden dark:border-[#E8DEDE]/30 dark:text-[#E8DEDE]"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Відкрити меню"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-menu"
+        class="hidden border-t border-[#1F2421]/10 px-4 pb-4 pt-2 lg:hidden dark:border-white/10"
+        aria-label="Мобільна навігація"
+      >
+        <div class="mx-auto grid max-w-[1440px] gap-1">
+          <a
+            data-nav-link
+            href="index.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Головна</a
+          >
+          <a
+            data-nav-link
+            href="catalog.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Каталог</a
+          >
+          <a
+            data-nav-link
+            href="quiz.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Підбір рослини</a
+          >
+          <a
+            data-nav-link
+            href="calculator.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Калькулятор</a
+          >
+          <a
+            data-nav-link
+            href="my-plants.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Мої рослини</a
+          >
+          <a
+            data-nav-link
+            href="about.html"
+            class="rounded-md px-3 py-2.5 text-sm text-[#1F2421] hover:bg-[#E8DEDE]/50 dark:text-[#E8DEDE] dark:hover:bg-white/5"
+            >Про нас</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <section
+        class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10"
+        aria-labelledby="catalog-title"
+      >
+        <div
+          class="rounded-lg bg-[#BCD1C7] p-5 text-[#1F2421] dark:bg-[#22312B] dark:text-[#E8DEDE] sm:p-7 lg:p-8"
+        >
+          <div class="mb-6">
+            <p
+              class="text-xs font-bold uppercase tracking-[0.18em] text-[#5C3268] dark:text-[#E8DEDE]"
+            >
+              Знайдіть свою рослину
+            </p>
+            <h1
+              id="catalog-title"
+              class="mt-2 font-serif text-3xl font-bold leading-tight text-[#5C3268] dark:text-[#E8DEDE] sm:text-4xl"
+            >
+              Каталог кімнатних рослин
+            </h1>
+            <p
+              id="plants-count"
+              class="mt-2 text-sm text-[#1F2421] dark:text-[#E8DEDE]/90 sm:text-base"
+            >
+              Завантаження рослин...
+            </p>
+          </div>
+
+          <div
+            class="grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(240px,1.5fr)_1fr_1fr_auto] lg:items-end"
+          >
+            <div>
+              <label
+                for="plant-search"
+                class="mb-1.5 block text-sm font-semibold text-[#1F2421] dark:text-[#E8DEDE]"
+                >Пошук</label
+              >
+              <input
+                id="plant-search"
+                type="search"
+                placeholder="Назва або латина"
+                aria-label="Пошук рослин за назвою або латинською назвою"
+                class="h-11 w-full rounded-md border border-[#1F2421]/20 bg-white/85 px-3 text-sm text-[#1F2421] placeholder:text-[#1F2421]/55 focus:border-[#5C3268] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/20 dark:border-[#E8DEDE]/20 dark:bg-[#241E26] dark:text-[#E8DEDE] dark:placeholder:text-[#E8DEDE]/55 dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              />
+            </div>
+
+            <div>
+              <label
+                for="light-filter"
+                class="mb-1.5 block text-sm font-semibold text-[#1F2421] dark:text-[#E8DEDE]"
+                >Освітлення</label
+              >
+              <select
+                id="light-filter"
+                aria-label="Фільтр за освітленням"
+                class="h-11 w-full rounded-md border border-[#1F2421]/20 bg-white/85 px-3 text-sm text-[#1F2421] focus:border-[#5C3268] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/20 dark:border-[#E8DEDE]/20 dark:bg-[#241E26] dark:text-[#E8DEDE] dark:[color-scheme:dark]"
+              >
+                <option value="all">Усі варіанти</option>
+                <option value="sun">Пряме сонячне світло</option>
+                <option value="partial">Розсіяне світло</option>
+                <option value="shade">Напівтінь</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="difficulty-filter"
+                class="mb-1.5 block text-sm font-semibold text-[#1F2421] dark:text-[#E8DEDE]"
+                >Складність догляду</label
+              >
+              <select
+                id="difficulty-filter"
+                aria-label="Фільтр за складністю догляду"
+                class="h-11 w-full rounded-md border border-[#1F2421]/20 bg-white/85 px-3 text-sm text-[#1F2421] focus:border-[#5C3268] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/20 dark:border-[#E8DEDE]/20 dark:bg-[#241E26] dark:text-[#E8DEDE] dark:[color-scheme:dark]"
+              >
+                <option value="all">Усі рівні</option>
+                <option value="easy">Для новачків</option>
+                <option value="medium">Середній рівень</option>
+                <option value="hard">Потребує уваги</option>
+              </select>
+            </div>
+
+            <button
+              id="reset-filters"
+              type="button"
+              class="h-11 rounded-md bg-[#5C3268] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#482552] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/40"
+              aria-label="Скинути всі фільтри"
+            >
+              Скинути фільтри
+            </button>
+          </div>
+
+          <label
+            class="mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#1F2421] dark:text-[#E8DEDE]"
+          >
+            <input
+              id="pets-filter"
+              type="checkbox"
+              class="h-5 w-5 rounded border-[#1F2421]/30 accent-[#5C3268] dark:placeholder:text-[#E8DEDE]/60 dark:text-[#E8DEDE]"
+              aria-label="Показати лише рослини, безпечні для тварин"
+            />
+            Тільки безпечні для тварин
+          </label>
+        </div>
+
+        <div
+          id="catalog-loading"
+          class="mt-6 rounded-lg border border-[#1F2421]/10 bg-white/85 p-8 text-center text-sm text-[#1F2421] dark:border-white/10 dark:bg-[#241E26] dark:text-[#E8DEDE] sm:text-base"
+        >
+          Завантаження каталогу...
+        </div>
+
+        <div
+          id="catalog-error"
+          class="mt-6 hidden rounded-lg bg-[#5C3268] p-5 text-sm text-[#E8DEDE] dark:bg-[#462450] dark:text-white sm:text-base"
+          role="alert"
+        ></div>
+
+        <div
+          id="plants-grid"
+          class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+        ></div>
+
+        <div
+          id="empty-state"
+          class="mt-6 hidden rounded-lg border border-[#1F2421]/10 bg-white/85 p-8 text-center dark:border-white/10 dark:bg-[#241E26]"
+        >
+          <h2
+            class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+          >
+            Рослин за такими параметрами не знайдено
+          </h2>
+          <p
+            class="mt-2 text-sm text-[#1F2421] dark:text-[#E8DEDE]/90 sm:text-base"
+          >
+            Спробуйте змінити пошук або скинути фільтри.
+          </p>
+          <button
+            id="empty-reset"
+            type="button"
+            class="mt-5 min-h-11 rounded-md bg-[#5C3268] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#482552]"
+            aria-label="Скинути фільтри в порожньому стані"
+          >
+            Скинути фільтри
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="plant-modal"
+      class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#1F2421]/70 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-title"
+    >
+      <div
+        class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-lg bg-[#E8DEDE] text-[#1F2421] shadow-2xl dark:bg-[#241E26] dark:text-[#E8DEDE]"
+      >
+        <div
+          class="flex items-start justify-between gap-4 border-b border-[#1F2421]/10 p-5 dark:border-white/10 sm:p-6"
+        >
+          <div>
+            <h2
+              id="modal-title"
+              class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE] sm:text-2xl"
+            ></h2>
+            <p
+              id="modal-latin"
+              class="mt-1 text-sm italic text-[#1F2421]/70 dark:text-[#E8DEDE]/70"
+            ></p>
+          </div>
+          <button
+            id="modal-close"
+            type="button"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[#1F2421]/15 text-[#5C3268] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/40 dark:border-[#E8DEDE]/20 dark:text-[#E8DEDE]"
+            aria-label="Закрити паспорт догляду"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <dl
+            class="grid grid-cols-1 gap-3 rounded-lg bg-[#5C3268] p-4 text-[#E8DEDE] dark:bg-[#462450] sm:grid-cols-2"
+          >
+            <div>
+              <dt class="text-xs">Освітлення</dt>
+              <dd
+                data-modal-field="light"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div>
+              <dt class="text-xs">Полив</dt>
+              <dd
+                data-modal-field="watering"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div>
+              <dt class="text-xs">Об'єм води</dt>
+              <dd
+                data-modal-field="volume"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div>
+              <dt class="text-xs">Обприскування</dt>
+              <dd
+                data-modal-field="misting"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-xs">Безпека для тварин</dt>
+              <dd
+                data-modal-field="pets"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div>
+              <dt class="text-xs">Температура</dt>
+              <dd
+                data-modal-field="temperature"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-xs">Рекомендований ґрунт</dt>
+              <dd
+                data-modal-field="soil"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-xs">Пересадка</dt>
+              <dd
+                data-modal-field="repotting"
+                class="mt-1 text-sm font-semibold text-white"
+              ></dd>
+            </div>
+          </dl>
+
+          <div class="mt-5">
+            <h3
+              class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+            >
+              Про рослину
+            </h3>
+            <p
+              data-modal-field="description"
+              class="mt-2 text-sm leading-relaxed text-[#1F2421] dark:text-[#E8DEDE]/90 sm:text-base"
+            ></p>
+          </div>
+          <div class="mt-5">
+            <h3
+              class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+            >
+              Порада з догляду
+            </h3>
+            <p
+              data-modal-field="tip"
+              class="mt-2 text-sm leading-relaxed text-[#1F2421] dark:text-[#E8DEDE]/90 sm:text-base"
+            ></p>
+          </div>
+
+          <a
+            id="modal-calculator-link"
+            href="calculator.html"
+            class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#BCD1C7] px-5 text-sm font-semibold text-[#1F2421] transition-colors hover:bg-[#E8DEDE] focus:outline-none focus:ring-2 focus:ring-[#5C3268]/40 dark:hover:bg-white dark:bg-[#2D4239] dark:text-[#E8DEDE] dark:hover:bg-[#375146] dark:hover:!bg-[#375146]"
+            aria-label="Перейти до калькулятора поливу для цієї рослини"
+            >Перейти до калькулятора поливу</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="border-t border-[#1F2421]/10 bg-[#BCD1C7] dark:border-white/10 dark:bg-[#22312B]"
+    >
+      <div
+        class="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-10"
+      >
+        <p
+          class="font-serif text-xl font-bold text-[#5C3268] dark:text-[#E8DEDE]"
+        >
+          PlantCare
+        </p>
+        <p class="text-sm text-[#1F2421] dark:text-[#E8DEDE]/90 sm:text-base">
+          © 2026 PlantCare. Турбота про рослини щодня.
+        </p>
+        <nav aria-label="Посилання у підвалі">
+          <a
+            href="about.html"
+            class="text-sm font-semibold text-[#5C3268] hover:underline dark:text-[#E8DEDE] sm:text-base"
+            >Про проєкт</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/plants-store.js" defer></script>
+    <script src="js/ui-init.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+  </body>
+</html>
